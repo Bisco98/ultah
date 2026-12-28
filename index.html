@@ -1,0 +1,869 @@
+<!doctype html>
+<html lang="id">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Selamat Ulang Tahun, Vera Lusyana! 🎉</title>
+    <!-- Font Lucu & Estetik dari Google Fonts -->
+    <link
+      href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Quicksand:wght@500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <style>
+      *,
+      *::before,
+      *::after {
+        box-sizing: border-box;
+      }
+      body {
+        margin: 0;
+        padding: 20px;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        min-height: 100vh;
+        font-family: "Quicksand", sans-serif;
+        overflow-x: hidden;
+        overflow-y: auto;
+        text-align: center;
+        /* Background gradasi pastel bergerak */
+        background: linear-gradient(-45deg, #ffdee9, #ffd1e3, #e2d1ff, #b5fffc);
+        background-size: 400% 400%;
+        animation: gradientBG 12s ease infinite;
+      }
+
+      @keyframes gradientBG {
+        0% {
+          background-position: 0% 50%;
+        }
+        50% {
+          background-position: 100% 50%;
+        }
+        100% {
+          background-position: 0% 50%;
+        }
+      }
+
+      /* Kartu Glassmorphism */
+      .card {
+        position: relative;
+        background: rgba(255, 255, 255, 0.84);
+        backdrop-filter: blur(18px);
+        -webkit-backdrop-filter: blur(18px);
+        padding: 32px 26px 28px;
+        border-radius: 32px;
+        box-shadow:
+          0 20px 50px rgba(255, 71, 126, 0.18),
+          inset 0 0 0 1.5px rgba(255, 255, 255, 0.85);
+        max-width: 420px;
+        width: 100%;
+        z-index: 10;
+        animation: floatCard 4s ease-in-out infinite;
+      }
+
+      @keyframes floatCard {
+        0%,
+        100% {
+          transform: translateY(0px);
+        }
+        50% {
+          transform: translateY(-6px);
+        }
+      }
+
+      /* Pita / Badge kecil di atas */
+      .badge {
+        display: inline-block;
+        background: rgba(255, 71, 126, 0.12);
+        color: #ff477e;
+        font-size: 0.78rem;
+        font-weight: 700;
+        letter-spacing: 0.8px;
+        text-transform: uppercase;
+        padding: 6px 16px;
+        border-radius: 999px;
+        margin-bottom: 18px;
+      }
+
+      /* Bingkai Foto dengan Ring Berputar */
+      .photo-wrapper {
+        position: relative;
+        width: 126px;
+        height: 126px;
+        margin: 0 auto 24px;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+      }
+      .photo-ring {
+        position: absolute;
+        inset: 0;
+        border-radius: 50%;
+        background: conic-gradient(
+          from 0deg,
+          #ff477e,
+          #ff99ac,
+          #c77dff,
+          #ff477e
+        );
+        animation: spin 6s linear infinite;
+        padding: 4px;
+      }
+      @keyframes spin {
+        to {
+          transform: rotate(360deg);
+        }
+      }
+      .photo-frame {
+        position: relative;
+        width: 116px;
+        height: 116px;
+        border-radius: 50%;
+        overflow: hidden;
+        border: 4px solid #fff;
+        background: #ffe3ec;
+        z-index: 2;
+        box-shadow: 0 8px 24px rgba(255, 71, 126, 0.25);
+      }
+      .photo-frame img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+      }
+      .floating-emoji {
+        position: absolute;
+        bottom: 0;
+        right: -2px;
+        background: #fff;
+        width: 34px;
+        height: 34px;
+        border-radius: 50%;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        font-size: 1.15rem;
+        box-shadow: 0 4px 12px rgba(0, 0, 0, 0.12);
+        z-index: 3;
+        animation: bounce 1.8s infinite;
+      }
+
+      /* Kue Ulang Tahun Besar dengan Lilin Menyala */
+      .cake-showcase {
+        position: relative;
+        width: 210px;
+        height: 104px;
+        margin: 10px auto 18px;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: flex-end;
+        filter: drop-shadow(0 12px 18px rgba(255, 71, 126, 0.18));
+      }
+      .candles {
+        display: flex;
+        gap: 28px;
+        align-items: flex-end;
+        z-index: 4;
+        margin-bottom: -4px;
+      }
+      .candle {
+        position: relative;
+        width: 12px;
+        height: 28px;
+        border-radius: 6px 6px 3px 3px;
+        background: repeating-linear-gradient(
+          -45deg,
+          #fff,
+          #fff 5px,
+          #ff5d8f 5px,
+          #ff5d8f 10px
+        );
+        box-shadow: inset -2px 0 3px rgba(0, 0, 0, 0.12);
+      }
+      .candle:nth-child(2) {
+        height: 34px;
+        background: repeating-linear-gradient(
+          -45deg,
+          #fff,
+          #fff 5px,
+          #9d4edd 5px,
+          #9d4edd 10px
+        );
+      }
+      .flame {
+        position: absolute;
+        top: -19px;
+        left: 50%;
+        transform: translateX(-50%);
+        width: 13px;
+        height: 20px;
+        border-radius: 50% 50% 50% 50% / 65% 65% 35% 35%;
+        background: radial-gradient(
+          circle at 50% 70%,
+          #fff7b2 0%,
+          #ffb703 45%,
+          #ff4d00 100%
+        );
+        box-shadow:
+          0 0 10px #ffae00,
+          0 0 20px rgba(255, 120, 0, 0.75);
+        transform-origin: 50% 90%;
+        animation: flicker 0.22s infinite alternate ease-in-out;
+      }
+      .flame::after {
+        content: "";
+        position: absolute;
+        top: 7px;
+        left: 50%;
+        transform: translateX(-50%);
+        width: 5px;
+        height: 8px;
+        border-radius: 50%;
+        background: #ffffff;
+        opacity: 0.9;
+      }
+      .candle:nth-child(2) .flame {
+        animation-delay: -0.09s;
+      }
+      .candle:nth-child(3) .flame {
+        animation-delay: -0.16s;
+      }
+      @keyframes flicker {
+        0% {
+          transform: translateX(-50%) scale(0.95, 1.04) rotate(-3deg);
+        }
+        50% {
+          transform: translateX(-50%) scale(1.06, 0.94) rotate(2deg);
+        }
+        100% {
+          transform: translateX(-50%) scale(1, 1.08) rotate(4deg);
+        }
+      }
+
+      .cake-body {
+        position: relative;
+        width: 184px;
+        height: 58px;
+        border-radius: 18px 18px 14px 14px;
+        background: linear-gradient(180deg, #ff8fab 0%, #ff5d8f 100%);
+        border: 3px solid #fff;
+        overflow: hidden;
+        z-index: 2;
+      }
+      .icing {
+        position: absolute;
+        top: 0;
+        left: 0;
+        right: 0;
+        height: 25px;
+        background: linear-gradient(180deg, #fff8fb 0%, #ffe5ec 100%);
+        border-radius: 15px 15px 22px 22px;
+        display: flex;
+        justify-content: space-around;
+        padding: 0 6px;
+      }
+      .drip {
+        width: 22px;
+        height: 32px;
+        background: #fff8fb;
+        border-radius: 0 0 14px 14px;
+        margin-top: 10px;
+      }
+      .drip:nth-child(even) {
+        height: 25px;
+      }
+      .sprinkles {
+        position: absolute;
+        inset: 25px 10px 8px;
+        display: flex;
+        flex-wrap: wrap;
+        gap: 8px 14px;
+        justify-content: center;
+        align-items: center;
+        z-index: 3;
+      }
+      .sprinkle {
+        width: 9px;
+        height: 4px;
+        border-radius: 4px;
+        transform: rotate(-20deg);
+      }
+      .cake-plate {
+        width: 210px;
+        height: 11px;
+        border-radius: 999px;
+        background: linear-gradient(90deg, #f8f9fa, #ffffff, #e9ecef);
+        box-shadow: 0 6px 14px rgba(157, 78, 221, 0.22);
+        margin-top: -3px;
+        z-index: 1;
+      }
+
+      h1 {
+        font-family: "Fredoka", sans-serif;
+        color: #d81b60;
+        font-size: 1.62rem;
+        font-weight: 700;
+        margin: 0 0 10px;
+        line-height: 1.25;
+      }
+      p {
+        color: #4a4a68;
+        font-size: 0.95rem;
+        font-weight: 600;
+        line-height: 1.6;
+        margin: 0 0 16px;
+        min-height: 68px;
+        transition: opacity 0.3s ease;
+      }
+
+      /* Indikator Tahap (Dots) */
+      .dots {
+        display: flex;
+        justify-content: center;
+        gap: 8px;
+        margin-bottom: 16px;
+      }
+      .dot {
+        width: 8px;
+        height: 8px;
+        border-radius: 999px;
+        background: rgba(255, 71, 126, 0.25);
+        transition: all 0.3s ease;
+      }
+      .dot.active {
+        width: 24px;
+        background: #ff477e;
+      }
+
+      /* Tombol Utama */
+      button.btn-primary {
+        font-family: "Fredoka", sans-serif;
+        background: linear-gradient(135deg, #ff477e, #ff758f);
+        color: #fff;
+        border: none;
+        padding: 13px 24px;
+        font-size: 1rem;
+        font-weight: 600;
+        letter-spacing: 0.3px;
+        border-radius: 999px;
+        cursor: pointer;
+        width: 100%;
+        box-shadow: 0 10px 25px rgba(255, 71, 126, 0.35);
+        transition:
+          transform 0.2s ease,
+          box-shadow 0.2s ease;
+      }
+      button.btn-primary:hover {
+        transform: translateY(-2px) scale(1.02);
+        box-shadow: 0 14px 30px rgba(255, 71, 126, 0.45);
+      }
+
+      /* Box Request Kado + Kirim WA (muncul setelah doa) */
+      .gift-box {
+        display: none;
+        margin-top: 16px;
+        padding: 14px;
+        border-radius: 22px;
+        background: rgba(255, 255, 255, 0.78);
+        border: 1.5px dashed rgba(255, 71, 126, 0.38);
+        text-align: left;
+        animation: fadeSlideUp 0.35s ease;
+      }
+      .gift-box.show {
+        display: block;
+      }
+      @keyframes fadeSlideUp {
+        from {
+          opacity: 0;
+          transform: translateY(10px);
+        }
+        to {
+          opacity: 1;
+          transform: translateY(0);
+        }
+      }
+      .gift-label {
+        display: block;
+        font-family: "Fredoka", sans-serif;
+        font-size: 0.9rem;
+        color: #c2185b;
+        margin-bottom: 8px;
+      }
+      .gift-chips {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 6px;
+        margin-bottom: 10px;
+      }
+      .chip {
+        border: 1px solid rgba(255, 71, 126, 0.35);
+        background: #fff;
+        color: #d81b60;
+        font-family: "Quicksand", sans-serif;
+        font-size: 0.76rem;
+        font-weight: 700;
+        padding: 5px 10px;
+        border-radius: 999px;
+        cursor: pointer;
+        transition: all 0.15s ease;
+      }
+      .chip:hover,
+      .chip.selected {
+        background: #ff477e;
+        color: #fff;
+        border-color: #ff477e;
+      }
+      .gift-input {
+        width: 100%;
+        padding: 10px 13px;
+        border-radius: 14px;
+        border: 1.5px solid rgba(255, 71, 126, 0.3);
+        background: #fff;
+        font-family: "Quicksand", sans-serif;
+        font-size: 0.9rem;
+        font-weight: 600;
+        color: #333;
+        outline: none;
+        margin-bottom: 10px;
+      }
+      .gift-input:focus {
+        border-color: #ff477e;
+        box-shadow: 0 0 0 3px rgba(255, 71, 126, 0.14);
+      }
+      .btn-wa {
+        width: 100%;
+        border: none;
+        border-radius: 999px;
+        padding: 11px 18px;
+        font-family: "Fredoka", sans-serif;
+        font-size: 0.95rem;
+        font-weight: 600;
+        color: #fff;
+        background: linear-gradient(135deg, #16a34a, #22c55e);
+        box-shadow: 0 8px 20px rgba(34, 197, 94, 0.32);
+        cursor: pointer;
+        transition: transform 0.2s ease;
+      }
+      .btn-wa:hover {
+        transform: translateY(-2px);
+      }
+      .gift-hint {
+        margin-top: 7px;
+        font-size: 0.72rem;
+        color: #6b7280;
+        text-align: center;
+      }
+
+      .music-pill {
+        display: inline-flex;
+        align-items: center;
+        gap: 6px;
+        font-size: 0.78rem;
+        font-weight: 700;
+        color: #ff477e;
+        margin-top: 14px;
+        background: rgba(255, 255, 255, 0.85);
+        padding: 6px 14px;
+        border-radius: 999px;
+      }
+
+      /* Player YouTube disembunyikan di luar layar agar audio tetap diizinkan browser */
+      .yt-audio-hidden {
+        position: fixed;
+        left: -9999px;
+        top: 0;
+        width: 1px;
+        height: 1px;
+        opacity: 0;
+        pointer-events: none;
+      }
+
+      /* Animasi Confetti & Hati */
+      @keyframes bounce {
+        0%,
+        100% {
+          transform: scale(1);
+        }
+        50% {
+          transform: scale(1.18);
+        }
+      }
+      .confetti {
+        position: fixed;
+        top: -20px;
+        pointer-events: none;
+        z-index: 20;
+        animation: fall linear forwards;
+      }
+      @keyframes fall {
+        to {
+          transform: translateY(110vh) rotate(720deg);
+        }
+      }
+      /* Partikel gelembung background */
+      .bubble {
+        position: fixed;
+        border-radius: 50%;
+        background: rgba(255, 255, 255, 0.35);
+        pointer-events: none;
+        animation: rise linear infinite;
+        z-index: 1;
+      }
+      @keyframes rise {
+        0% {
+          transform: translateY(100vh) scale(0.6);
+          opacity: 0;
+        }
+        20% {
+          opacity: 0.7;
+        }
+        100% {
+          transform: translateY(-20vh) scale(1.2);
+          opacity: 0;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <div class="card">
+      <div class="badge">✨ Special Day ✨</div>
+
+      <div class="photo-wrapper">
+        <div class="photo-ring"></div>
+        <div class="photo-frame">
+          <img
+            id="fotoVera"
+            src="WhatsApp Image 2026-12-28 at 22.38.09.jpeg"
+            alt="Vera Lusyana"
+          />
+        </div>
+        <div class="floating-emoji" id="ikon">🎁</div>
+      </div>
+
+      <!-- Kue Ulang Tahun Besar dengan Lilin Menyala -->
+      <div
+        class="cake-showcase"
+        aria-label="Kue ulang tahun dengan lilin menyala"
+      >
+        <div class="candles">
+          <div class="candle"><span class="flame"></span></div>
+          <div class="candle"><span class="flame"></span></div>
+          <div class="candle"><span class="flame"></span></div>
+        </div>
+        <div class="cake-body">
+          <div class="icing">
+            <span class="drip"></span>
+            <span class="drip"></span>
+            <span class="drip"></span>
+            <span class="drip"></span>
+            <span class="drip"></span>
+          </div>
+          <div class="sprinkles">
+            <span
+              class="sprinkle"
+              style="background: #ffd166; transform: rotate(25deg)"
+            ></span>
+            <span
+              class="sprinkle"
+              style="background: #fff; transform: rotate(-35deg)"
+            ></span>
+            <span
+              class="sprinkle"
+              style="background: #72efdd; transform: rotate(15deg)"
+            ></span>
+            <span
+              class="sprinkle"
+              style="background: #ffe5ec; transform: rotate(-15deg)"
+            ></span>
+            <span
+              class="sprinkle"
+              style="background: #c77dff; transform: rotate(40deg)"
+            ></span>
+            <span
+              class="sprinkle"
+              style="background: #ffd166; transform: rotate(-28deg)"
+            ></span>
+          </div>
+        </div>
+        <div class="cake-plate"></div>
+      </div>
+
+      <h1 id="judul">Halo, Mba Vera Lusyana! 👋</h1>
+      <p id="pesan">
+        Ada pesan spesial buat kamu yang hari ini tambah tua... eh, tambah
+        cantik 🤭
+      </p>
+
+      <div class="dots">
+        <div class="dot active" id="dot0"></div>
+        <div class="dot" id="dot1"></div>
+        <div class="dot" id="dot2"></div>
+      </div>
+
+      <button id="tombol" class="btn-primary" onclick="kejutan()">
+        Buka Kejutan & Putar Lagu 🎵
+      </button>
+
+      <div class="gift-box" id="giftBox">
+        <label for="inputKado" class="gift-label"
+          >🎁 Mau kado apa nih, Mba Vera?</label
+        >
+        <div class="gift-chips">
+          <button
+            type="button"
+            class="chip"
+            onclick="pilihKado('☕ Coffee / Boba', this)"
+          >
+            ☕ Coffee / Boba
+          </button>
+          <button
+            type="button"
+            class="chip"
+            onclick="pilihKado('💐 Buket Bunga', this)"
+          >
+            💐 Buket Bunga
+          </button>
+          <button
+            type="button"
+            class="chip"
+            onclick="pilihKado('👜 Tas / Pouch', this)"
+          >
+            👜 Tas / Pouch
+          </button>
+          <button
+            type="button"
+            class="chip"
+            onclick="pilihKado('🧴 Skincare / Parfum', this)"
+          >
+            🧴 Skincare / Parfum
+          </button>
+        </div>
+        <input
+          type="text"
+          id="inputKado"
+          class="gift-input"
+          placeholder="Tulis kado impianmu di sini..."
+          maxlength="120"
+        />
+        <button type="button" class="btn-wa" onclick="kirimKeWA()">
+          Send ke WhatsApp 💚
+        </button>
+        <div class="gift-hint" id="infoWA">
+          Kirim langsung ke nomor WA tujuan yang sudah diatur
+        </div>
+      </div>
+
+      <div class="music-pill" id="statusLagu">
+        🎶 Ketuk tombol untuk memutar lagu
+      </div>
+    </div>
+
+    <!-- Video YouTube disembunyikan, hanya audionya yang diputar -->
+    <div class="yt-audio-hidden">
+      <iframe
+        id="ytPlayer"
+        width="560"
+        height="315"
+        src="https://www.youtube.com/embed/fcfJsoFeohI?si=D3nhxmYYMWxKrQdt&enablejsapi=1"
+        title="YouTube video player"
+        frameborder="0"
+        allow="
+          accelerometer;
+          autoplay;
+          clipboard-write;
+          encrypted-media;
+          gyroscope;
+          picture-in-picture;
+          web-share;
+        "
+        referrerpolicy="strict-origin-when-cross-origin"
+        allowfullscreen
+      ></iframe>
+    </div>
+
+    <script>
+      // GANTI dengan nomor WA kamu (format internasional tanpa + atau 0 di depan, contoh: 6281234567890)
+      const NOMOR_WA_TUJUAN = "6282325289961";
+
+      let klikKe = 0;
+      let ytReady = false;
+      let mintaPutarSaatSiap = false;
+      let ytPlayerInstance = null;
+
+      // Muat YouTube IFrame API
+      const tag = document.createElement("script");
+      tag.src = "https://www.youtube.com/iframe_api";
+      document.head.appendChild(tag);
+
+      function onYouTubeIframeAPIReady() {
+        ytPlayerInstance = new YT.Player("ytPlayer", {
+          events: {
+            onReady: () => {
+              ytReady = true;
+              if (mintaPutarSaatSiap) {
+                putarAudioYouTube();
+              }
+            },
+            onError: () => {
+              const statusLagu = document.getElementById("statusLagu");
+              if (statusLagu) {
+                statusLagu.innerHTML =
+                  "⚠️ Audio YouTube tidak bisa diputar di mode ini (coba pakai Live Server / hosting)";
+              }
+            },
+          },
+        });
+      }
+
+      function putarAudioYouTube() {
+        const statusLagu = document.getElementById("statusLagu");
+        if (
+          ytReady &&
+          ytPlayerInstance &&
+          typeof ytPlayerInstance.playVideo === "function"
+        ) {
+          ytPlayerInstance.unMute();
+          ytPlayerInstance.setVolume(85);
+          ytPlayerInstance.playVideo();
+          statusLagu.innerHTML = "🎵 Now Playing (YouTube Audio)...";
+        } else {
+          mintaPutarSaatSiap = true;
+          statusLagu.innerHTML = "⏳ Menyiapkan audio YouTube...";
+        }
+      }
+
+      function pilihKado(teksKado, el) {
+        document.getElementById("inputKado").value = teksKado;
+        document
+          .querySelectorAll(".chip")
+          .forEach((chip) => chip.classList.remove("selected"));
+        if (el) el.classList.add("selected");
+      }
+
+      function kirimKeWA() {
+        const inputKado = document.getElementById("inputKado");
+        const infoWA = document.getElementById("infoWA");
+        const kado = inputKado.value.trim();
+
+        if (!kado) {
+          infoWA.textContent = "Pilih salah satu kado atau tulis dulu ya 🎁";
+          inputKado.focus();
+          return;
+        }
+
+        const nomorBersih = NOMOR_WA_TUJUAN.replace(/\D/g, "");
+
+        const pesanWA = `Halo! Ini Mba Vera Lusyana 🎂\nRequest kado ulang tahunnya: ${kado}\nMakasih ya ucapannya ✨`;
+        const urlWA = `https://wa.me/${nomorBersih}?text=${encodeURIComponent(pesanWA)}`;
+        window.open(urlWA, "_blank", "noopener,noreferrer");
+        buatConfetti(60);
+      }
+
+      // Fallback SVG lokal jika foto belum ada di folder
+      const fotoVera = document.getElementById("fotoVera");
+      fotoVera.addEventListener(
+        "error",
+        () => {
+          const svgFallback = `
+                <svg xmlns="http://www.w3.org/2000/svg" width="160" height="160" viewBox="0 0 160 160">
+                    <rect width="160" height="160" fill="#ff9ebb"/>
+                    <text x="80" y="76" text-anchor="middle" font-family="Quicksand, sans-serif" font-size="22" font-weight="700" fill="#ffffff">Vera</text>
+                    <text x="80" y="106" text-anchor="middle" font-family="Quicksand, sans-serif" font-size="14" font-weight="700" fill="#fff0f5">Lusyana</text>
+                </svg>`;
+          fotoVera.src =
+            "data:image/svg+xml;charset=UTF-8," +
+            encodeURIComponent(svgFallback);
+        },
+        { once: true },
+      );
+
+      // Buat gelembung pastel melayang di background
+      for (let i = 0; i < 14; i++) {
+        const b = document.createElement("div");
+        b.className = "bubble";
+        const size = Math.random() * 55 + 20;
+        b.style.width = size + "px";
+        b.style.height = size + "px";
+        b.style.left = Math.random() * 100 + "vw";
+        b.style.animationDuration = Math.random() * 10 + 10 + "s";
+        b.style.animationDelay = Math.random() * 5 + "s";
+        document.body.appendChild(b);
+      }
+
+      function setDot(index) {
+        for (let i = 0; i < 3; i++) {
+          document
+            .getElementById("dot" + i)
+            .classList.toggle("active", i === index);
+        }
+      }
+
+      function kejutan() {
+        klikKe++;
+        const ikon = document.getElementById("ikon");
+        const judul = document.getElementById("judul");
+        const pesan = document.getElementById("pesan");
+        const tombol = document.getElementById("tombol");
+        const giftBox = document.getElementById("giftBox");
+
+        putarAudioYouTube();
+
+        if (klikKe === 1) {
+          giftBox.classList.remove("show");
+          setDot(1);
+          ikon.innerHTML = "🎂";
+          judul.innerHTML =
+            "Happy Birthday, mba Vera lusyana! 🥳 Barakallah fi umrik ✨";
+          pesan.innerHTML =
+            "Selamat ulang tahun mba vera 🎂🥰, semangat terus ngeh mba ver 😊 Jangan lupa traktirannya ya~ 🍕🧋 hehe #bercandaya 🙈";
+          tombol.innerHTML = "Lanjut Baca Doa 🥺";
+          buatConfetti(70);
+        } else if (klikKe === 2) {
+          setDot(2);
+          ikon.innerHTML = "🧸";
+          judul.innerHTML = "Doa Terbaik Untukmu 💫";
+          pesan.innerHTML =
+            "Doaku semoga kamu sehat selalu, semoga panjang umur, murah rezeki, semoga semua target dan semua impianmu satu per satu segera terwujud! Aamiin 🤲✨";
+          tombol.innerHTML = "Tabur Confetti Lagi! 🎉";
+          giftBox.classList.add("show");
+          buatConfetti(90);
+        } else {
+          // Klik berikutnya setelah doa: tetap di layar kado + confetti lagi
+          giftBox.classList.add("show");
+          buatConfetti(100);
+        }
+      }
+
+      function buatConfetti(jumlah) {
+        const warna = [
+          "#ff477e",
+          "#ff85a1",
+          "#ffd166",
+          "#06d6a0",
+          "#c77dff",
+          "#72efdd",
+        ];
+        const emoji = ["💖", "✨", "🎉", "🌸", "🍭", "🧸"];
+
+        for (let i = 0; i < jumlah; i++) {
+          const conf = document.createElement("div");
+          conf.classList.add("confetti");
+          if (Math.random() > 0.45) {
+            conf.style.width = Math.random() * 8 + 6 + "px";
+            conf.style.height = Math.random() * 8 + 6 + "px";
+            conf.style.borderRadius = Math.random() > 0.5 ? "50%" : "2px";
+            conf.style.backgroundColor =
+              warna[Math.floor(Math.random() * warna.length)];
+          } else {
+            conf.style.fontSize = Math.random() * 14 + 14 + "px";
+            conf.innerText = emoji[Math.floor(Math.random() * emoji.length)];
+          }
+          conf.style.left = Math.random() * 100 + "vw";
+          conf.style.animationDuration = Math.random() * 2.8 + 2.2 + "s";
+          document.body.appendChild(conf);
+          setTimeout(() => conf.remove(), 5200);
+        }
+      }
+    </script>
+  </body>
+</html>
